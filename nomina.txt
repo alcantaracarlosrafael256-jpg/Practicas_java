@@ -1,0 +1,126 @@
+package nomina;
+
+import java.util.Scanner;
+
+public class Nomina {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Cantidad maxima de empleados: ");
+        int n = sc.nextInt();
+        sc.nextLine();
+
+        System.out.println("===Nomina Profesional===");
+
+        String[][] emp = new String[n][4];
+        String[] fecha = new String[n];
+        double[] salario = new double[n];
+        double[] prestamo = new double[n];
+
+        int usados = 0;
+        int op = 0;
+
+        String linea = "+----------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+";
+
+        while (op != 3) {
+
+            System.out.println("\n1 Agregar empleado");
+            System.out.println("2 Mostrar nomina");
+            System.out.println("3 Salir");
+            System.out.print("Opcion: ");
+            op = sc.nextInt();
+            sc.nextLine();
+
+            // ===== CREAR =====
+            if (op == 1) {
+
+                if (usados == n) {
+                    System.out.println("Te pasaste del limite requerido");
+                } else {
+
+                    System.out.print("Departamento: ");
+                    emp[usados][1] = sc.nextLine();
+
+                    System.out.print("Nombre: ");
+                    emp[usados][2] = sc.nextLine();
+
+                    System.out.print("Apellido: ");
+                    emp[usados][3] = sc.nextLine();
+
+                    System.out.print("Fecha de ingreso: ");
+                    fecha[usados] = sc.nextLine();
+
+                    System.out.print("Salario: ");
+                    salario[usados] = sc.nextDouble();
+
+                    System.out.print("Tiene prestamo? (1=Si / 2=No): ");
+                    int resp = sc.nextInt();
+
+                    if (resp == 1) {
+                        System.out.print("Monto del prestamo: ");
+                        prestamo[usados] = sc.nextDouble();
+                    } else {
+                        prestamo[usados] = 0;
+                    }
+
+                    sc.nextLine();
+
+                    emp[usados][0] = "CMwD0" + (usados + 1);
+                    usados = usados + 1;
+
+                    System.out.println("Empleado agregado ✔");
+                }
+            }
+
+            // ===== MOSTRAR =====
+            if (op == 2) {
+
+                System.out.println(linea);
+                System.out.printf("| %-120s |\n", "Empresa: Prudon Industris");
+                System.out.println(linea);
+
+                System.out.printf("| %-8s | %-10s | %-10s | %-10s | %-10s | %-10s | %-10s | %-10s | %-10s | %-10s | %-10s |\n",
+                        "COD","DEPTO","NOMBRE","APELL","FECHA","SALARIO","PREST","SFS","AFP","ISR","NETO");
+
+                System.out.println(linea);
+
+                for (int i = 0; i < usados; i++) {
+
+                    double sfs = salario[i] * 0.0304;
+                    double afp = salario[i] * 0.0287;
+                    double base = salario[i] - sfs - afp;
+
+                    double isr = 0;
+
+                    if (base > 34685 && base <= 52027)
+                        isr = (base-34685)*0.15;
+                    else if (base > 52027 && base <= 72260)
+                        isr = 2601 + (base-52027)*0.20;
+                    else if (base > 72260)
+                        isr = 6647 + (base-72260)*0.25;
+
+                    double neto = salario[i] - (sfs + afp + isr + prestamo[i]);
+
+                    System.out.printf("| %-8s | %-10s | %-10s | %-10s | %-10s | RD$%7.2f | RD$%7.2f | RD$%7.2f | RD$%7.2f | RD$%7.2f | RD$%7.2f |\n",
+                            emp[i][0],
+                            emp[i][1],
+                            emp[i][2],
+                            emp[i][3],
+                            fecha[i],
+                            salario[i],
+                            prestamo[i],
+                            sfs,
+                            afp,
+                            isr,
+                            neto);
+                }
+
+                System.out.println(linea);
+            }
+        }
+
+        System.out.println("Nomina Finalizada");
+    }
+}
